@@ -1,26 +1,22 @@
 %define gtk3_version                      3.3.6
-%define glib2_version                     2.35.0
-%define startup_notification_version      0.5
+%define glib2_version                     2.38.0
 %define gtk_doc_version                   1.9
 %define gsettings_desktop_schemas_version 3.5.91
 %define po_package                        gnome-desktop-3.0
 
 Summary: Shared code among gnome-panel, gnome-session, nautilus, etc
 Name: gnome-desktop3
-Version: 3.8.4
-Release: 4%{?dist}
+Version: 3.14.2
+Release: 2%{?dist}
 URL: http://www.gnome.org
-Source0: http://download.gnome.org/sources/gnome-desktop/3.8/gnome-desktop-%{version}.tar.xz
+Source0: http://download.gnome.org/sources/gnome-desktop/3.14/gnome-desktop-%{version}.tar.xz
 Patch0: 0001-default-input-sources-Switch-ja_JP-default-to-ibus-k.patch
-Patch1: dont-use-locale-archive.patch
 
 License: GPLv2+ and LGPLv2+
 Group: System Environment/Libraries
 
 # needed for GnomeWallClock
 Requires: gsettings-desktop-schemas >= %{gsettings_desktop_schemas_version}
-
-Requires: redhat-menus
 
 # Make sure to update libgnome schema when changing this
 Requires: system-backgrounds-gnome
@@ -33,7 +29,6 @@ BuildRequires: gtk3-devel >= %{gtk3_version}
 BuildRequires: gobject-introspection-devel
 BuildRequires: gsettings-desktop-schemas-devel >= %{gsettings_desktop_schemas_version}
 BuildRequires: glib2-devel >= %{glib2_version}
-BuildRequires: startup-notification-devel >= %{startup_notification_version}
 BuildRequires: libxkbfile-devel
 BuildRequires: xkeyboard-config-devel
 BuildRequires: gettext
@@ -69,7 +64,6 @@ libgnomedesktop.
 %prep
 %setup -q -n gnome-desktop-%{version}
 %patch0 -p1
-%patch1 -p1 -b .dont-use-locale-archive
 
 %build
 %configure --with-pnp-ids-path="/usr/share/hwdata/pnp.ids"
@@ -80,7 +74,6 @@ make install DESTDIR=$RPM_BUILD_ROOT
 
 # stuff we don't want
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
-rm -f $RPM_BUILD_ROOT%{_libdir}/*.a
 
 %find_lang %{po_package} --all-name --with-gnome
 
@@ -106,6 +99,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.a
 %doc %{_datadir}/gtk-doc/html/gnome-desktop3/
 
 %changelog
+* Wed Nov 12 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.2-1
+- Update to 3.14.2
+- Resolves: #1174444
+
 * Fri Jan 31 2014 Ray Strode <rstrode@redhat.com> 3.8.4-4
 - Don't use glibc internal locale archive.
   Resolves: #1045405
